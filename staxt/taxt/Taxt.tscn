@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://dkfpm0pgba3gd"]
+
+[ext_resource type="Script" path="res://staxt/taxt/taxt.gd" id="1_oksri"]
+[ext_resource type="Texture2D" uid="uid://bft1ksefiuun7" path="res://staxt/Sprite-icons-Sheet.png" id="2_1iyi6"]
+
+[sub_resource type="Gradient" id="Gradient_x334v"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fcnbm"]
+gradient = SubResource("Gradient_x334v")
+width = 86
+height = 91
+
+[sub_resource type="LabelSettings" id="LabelSettings_qhdhs"]
+font_size = 64
+
+[node name="TextureRect" type="TextureRect"]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("GradientTexture2D_fcnbm")
+script = ExtResource("1_oksri")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "64"
+label_settings = SubResource("LabelSettings_qhdhs")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(43, -16)
+texture = ExtResource("2_1iyi6")
+hframes = 2

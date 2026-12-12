@@ -1,0 +1,61 @@
+[gd_scene load_steps=10 format=3 uid="uid://c36xbey0f2et7"]
+
+[ext_resource type="Script" path="res://Tile/tile.gd" id="1_wtxru"]
+[ext_resource type="Texture2D" uid="uid://bjtgvkrckvw1g" path="res://Tile/Sprite-tiles-Sheet.png" id="2_j3iq5"]
+[ext_resource type="Texture2D" uid="uid://lwdj6dltcsbo" path="res://Tile/Sprite-white.png" id="3_j46yt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2syai"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r71fx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t2uaj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hovuw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qnauy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kxc0j"]
+size = Vector2(128, 128)
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_wtxru")
+
+[node name="Tile" type="Sprite2D" parent="."]
+position = Vector2(64, 64)
+texture = ExtResource("2_j3iq5")
+hframes = 2
+vframes = 2
+
+[node name="Bobm" type="Timer" parent="Tile"]
+
+[node name="white" type="Sprite2D" parent="Tile"]
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3_j46yt")
+
+[node name="Button" type="Button" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 128.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2syai")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_r71fx")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_t2uaj")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_hovuw")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qnauy")
+flat = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(64, 64)
+shape = SubResource("RectangleShape2D_kxc0j")
+
+[node name="Blink" type="Timer" parent="."]
+
+[node name="B" type="Timer" parent="Blink"]
+one_shot = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="Blink" to="." method="_on_blink_timeout"]

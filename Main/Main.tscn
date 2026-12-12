@@ -1,0 +1,114 @@
+[gd_scene load_steps=16 format=3 uid="uid://c0om1pa54csln"]
+
+[ext_resource type="Script" path="res://Main/Main.gd" id="1_7knpr"]
+[ext_resource type="PackedScene" uid="uid://by25smqi2wog7" path="res://Texturas/texturas.tscn" id="2_4mc56"]
+[ext_resource type="PackedScene" uid="uid://dkqsix8x7ao50" path="res://staxt/staxt.tscn" id="3_6cwyy"]
+
+[sub_resource type="Gradient" id="Gradient_xpwtg"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7mx8r"]
+gradient = SubResource("Gradient_xpwtg")
+
+[sub_resource type="Animation" id="Animation_cuxo5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_uowos"]
+resource_name = "flasbang"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rjhfn"]
+_data = {
+"RESET": SubResource("Animation_cuxo5"),
+"flasbang": SubResource("Animation_uowos")
+}
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b673v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8hxvt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u7032"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0a0ly"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_33mvd"]
+
+[sub_resource type="Gradient" id="Gradient_tky8o"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_icat6"]
+gradient = SubResource("Gradient_tky8o")
+width = 128
+height = 128
+
+[node name="Node" type="Node"]
+script = ExtResource("1_7knpr")
+metadata/_edit_horizontal_guides_ = []
+
+[node name="White" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_7mx8r")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="White"]
+libraries = {
+"": SubResource("AnimationLibrary_rjhfn")
+}
+
+[node name="Texturas" parent="." instance=ExtResource("2_4mc56")]
+
+[node name="EndTurn" type="Button" parent="."]
+clip_contents = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -152.0
+offset_top = -152.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_b673v")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_8hxvt")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_u7032")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_0a0ly")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_33mvd")
+text = "termina el turno"
+icon = SubResource("GradientTexture2D_icat6")
+flat = true
+icon_alignment = 1
+
+[node name="staxt" parent="." instance=ExtResource("3_6cwyy")]
+
+[connection signal="pressed" from="EndTurn" to="." method="_on_end_turn_pressed"]
