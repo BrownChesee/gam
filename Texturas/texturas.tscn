@@ -1,14 +1,89 @@
-[gd_scene load_steps=6 format=3 uid="uid://by25smqi2wog7"]
+[gd_scene load_steps=15 format=3 uid="uid://by25smqi2wog7"]
 
+[ext_resource type="Texture2D" uid="uid://clgo5oc73emgg" path="res://Texturas/Sprite-floor.png" id="1_0evr2"]
+[ext_resource type="Texture2D" uid="uid://bes6re3h3ekr5" path="res://Texturas/Sprite-cloud.png" id="1_3qju2"]
 [ext_resource type="Texture2D" uid="uid://c8evpxwaax2t7" path="res://Texturas/Sprite-border.png" id="1_57y3s"]
+[ext_resource type="Texture2D" uid="uid://opjkxnbvuqdw" path="res://Texturas/Sprite-fence.png" id="1_hsql4"]
+[ext_resource type="Texture2D" uid="uid://icleayo0pqi8" path="res://Texturas/Sprite-city-Sheet.png" id="1_pqfmm"]
 
-[sub_resource type="Gradient" id="Gradient_icfg8"]
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0.266575, 0.266575, 0.266575, 1)
+[sub_resource type="Gradient" id="Gradient_711lo"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.360656, 0.416234, 0.418536, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_btwrb"]
-gradient = SubResource("Gradient_icfg8")
-height = 256
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gdie7"]
+gradient = SubResource("Gradient_711lo")
+fill_from = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_bb25x"]
+offsets = PackedFloat32Array(0, 0.172185, 0.794702, 0.993378)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_cg6v6"]
+offsets = PackedFloat32Array(0, 0.18543, 0.807947, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Animation" id="Animation_28miv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 568)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../city:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_u4nk0"]
+resource_name = "move"
+length = 50.0
+loop_mode = 1
+step = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 50),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 568), Vector2(-7680, 568)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../city:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 50),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-3840, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i6jac"]
+_data = {
+"RESET": SubResource("Animation_28miv"),
+"move": SubResource("Animation_u4nk0")
+}
 
 [sub_resource type="Gradient" id="Gradient_yy0gn"]
 offsets = PackedFloat32Array(0)
@@ -20,6 +95,7 @@ width = 536
 height = 536
 
 [node name="Texturas" type="Control"]
+clip_contents = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,16 +103,87 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Floor" type="TextureRect" parent="."]
+[node name="fondo" type="TextureRect" parent="."]
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -320.0
 grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_gdie7")
+
+[node name="Nubes" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Nubes" type="CPUParticles2D" parent="Nubes"]
+position = Vector2(1920, 135)
+amount = 2
+lifetime = 20.0
+texture = ExtResource("1_3qju2")
+emission_shape = 3
+emission_rect_extents = Vector2(1, 135)
+direction = Vector2(-1, 0)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 75.0
+scale_amount_min = 0.8
+scale_amount_max = 1.2
+color_ramp = SubResource("Gradient_bb25x")
+
+[node name="Nubes2" type="CPUParticles2D" parent="Nubes"]
+position = Vector2(0, 135)
+amount = 2
+lifetime = 20.0
+texture = ExtResource("1_3qju2")
+emission_shape = 3
+emission_rect_extents = Vector2(1, 135)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 75.0
+scale_amount_min = 0.8
+scale_amount_max = 1.2
+color_ramp = SubResource("Gradient_cg6v6")
+
+[node name="city" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 7680.0
+offset_bottom = 568.0
+texture = ExtResource("1_pqfmm")
+stretch_mode = 1
+
+[node name="Floor" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.525926
+anchor_right = 5.0
+anchor_bottom = 0.525926
+offset_top = -6.10352e-05
+offset_right = 19200.0
+offset_bottom = 512.0
 grow_vertical = 0
-texture = SubResource("GradientTexture2D_btwrb")
+texture = ExtResource("1_0evr2")
+stretch_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Fence" type="TextureRect" parent="Floor"]
+layout_mode = 1
+offset_top = -512.0
+offset_right = 9600.0
+texture = ExtResource("1_hsql4")
+stretch_mode = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Floor"]
+autoplay = "move"
+libraries = {
+"": SubResource("AnimationLibrary_i6jac")
+}
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1
@@ -53,7 +200,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture2D_esaqr")
 
-[node name="border" type="TextureRect" parent="."]
+[node name="border" type="TextureRect" parent="TextureRect"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -61,9 +208,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -288.0
-offset_top = -259.0
+offset_top = -288.0
 offset_right = 288.0
-offset_bottom = 317.0
+offset_bottom = 288.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_57y3s")

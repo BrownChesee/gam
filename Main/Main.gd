@@ -1,6 +1,6 @@
 extends Node
 var tile_tscn = preload("res://Tile/tile.tscn")
-
+var difficulty = 2
 
 
 func _ready():
@@ -13,31 +13,35 @@ func _ready():
 			var t = tile_tscn.instantiate()
 			add_child(t)
 			t.name = str((I + (i * 4)))
-			t.position = Vector2(i * 128,I * 128) + Vector2(704,284)
+			t.position = Vector2(i * 128,I * 128) + Vector2(704,310)
 			t.connect("exploto",Callable(self,"boom"))
 	bombs()
+
 
 
 func bombs():
 	for i in 16:
 		var t = get_node(str(i))
-		if t.bobm == true:
-			t.bobm = false
+		t.bobm = false
 
-	for i in 2:
+	for i in difficulty:
 		var t = get_node(str(randi_range(0,15)))
 		while t.bobm == true:
 			t = get_node(str(randi_range(0,15)))
 		t.bobm = true
 
 
+
+
 func boom():
+	Data.exploded = true
 	for i in 16:
 		var t = get_node(str(i))
 		t.disabled = true
 		Data.resetvar()
 		$White/AnimationPlayer.play("flasbang")
 		t.scale = Vector2(0,0)
+
 
 
 func _process(_delta):
@@ -49,8 +53,13 @@ func _process(_delta):
 func _on_end_turn_pressed():
 	for i in 16:
 		var t = get_node(str(i))
-		t.disabled = false
 		t.reset()
-		Data.resetvar()
-		bombs()
+		t.disabled = false
+	$Enemy.health -= clamp((Data.atck - $Enemy.E_defensa),0,99999)
+	if Data.atck > 0:
+		$Player/Sprite2D/AnimationPlayer.play("punch")
+	$Enemy.nuevo_ataque()
+	Data.resetvar()
+	bombs()
+	Data.exploded = false
 

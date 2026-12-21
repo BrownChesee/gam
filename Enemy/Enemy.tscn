@@ -1,0 +1,55 @@
+[gd_scene load_steps=7 format=3 uid="uid://7c7oh1go0v0v"]
+
+[ext_resource type="Script" path="res://Enemy/Enemy.gd" id="1_355y0"]
+
+[sub_resource type="Gradient" id="Gradient_dtpds"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8qy4q"]
+gradient = SubResource("Gradient_dtpds")
+width = 384
+height = 512
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pke4h"]
+size = Vector2(384, 512)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ivstx"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_ug7ob"]
+font_size = 32
+
+[node name="Enemy" type="Area2D"]
+script = ExtResource("1_355y0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("GradientTexture2D_8qy4q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_pke4h")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -192.0
+offset_top = -256.0
+offset_right = 192.0
+offset_bottom = 256.0
+text = "1"
+label_settings = SubResource("LabelSettings_ivstx")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="Ataque" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -192.0
+offset_top = -384.0
+offset_right = 192.0
+offset_bottom = -256.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_ug7ob")
+horizontal_alignment = 1
+vertical_alignment = 2

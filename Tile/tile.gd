@@ -27,6 +27,7 @@ func _on_button_pressed():
 		twb.tween_property($Tile,"scale",Vector2(1,1),0.3)
 
 
+
 func _process(_delta):
 	if tiletipe > 2:
 		$Tile.frame_coords.x = 1
@@ -34,11 +35,22 @@ func _process(_delta):
 		$Tile.frame_coords.x = 0
 
 
+
+
 func reset():
-	tiletipe = randi_range(0,4)
-	var twr = create_tween()
-	twr.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC)
-	twr.tween_property(self,"scale",Vector2(1,1),1)
+	if disabled == true and Data.exploded == false:
+		var twds = create_tween()
+		twds.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		twds.tween_property($Tile,"modulate:a",0,0.2)
+		tiletipe = randi_range(0,4)
+		twds.tween_property($Tile,"modulate:a",1,0.2)
+
+	if Data.exploded:
+		tiletipe = randi_range(0,4)
+		var twr = create_tween()
+		twr.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC)
+		twr.tween_property(self,"scale",Vector2(1,1),1)
+
 
 
 

@@ -1,5 +1,5 @@
-extends TextureRect	
-var vinculo:int
+extends TextureRect
+var vinculo:int = 1
 
 
 func _process(_delta):

@@ -4,8 +4,12 @@ var atck = 0
 var def = 0
 var anim = false
 var clicktipe = 0
+var exploded = false
+var P_health = 20
 signal crea
 signal destruye
+
+
 
 
 func resetvar():

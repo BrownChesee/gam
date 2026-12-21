@@ -1,0 +1,119 @@
+[gd_scene load_steps=9 format=3 uid="uid://ca221vp7xaovd"]
+
+[ext_resource type="Script" path="res://Player/Player.gd" id="1_840sv"]
+[ext_resource type="Texture2D" uid="uid://bvqw3h1vd4agx" path="res://Player/smiler/Sprite-slimer-Sheet.png" id="2_5biwt"]
+
+[sub_resource type="Animation" id="Animation_0jfy4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ymgs4"]
+resource_name = "punch"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5, 0.6, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 0]
+}
+
+[sub_resource type="Animation" id="Animation_sspk6"]
+resource_name = "walk"
+length = 1.5
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [5, 6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.75, 0.8, 0.85, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.026, 0.975), Vector2(1, 1), Vector2(1, 1), Vector2(1.026, 0.975), Vector2(1, 1), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8wcpc"]
+_data = {
+"RESET": SubResource("Animation_0jfy4"),
+"punch": SubResource("Animation_ymgs4"),
+"walk": SubResource("Animation_sspk6")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlewt"]
+size = Vector2(512, 512)
+
+[sub_resource type="LabelSettings" id="LabelSettings_x4cpl"]
+font_size = 64
+font_color = Color(0, 0, 0, 1)
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_840sv")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_5biwt")
+hframes = 7
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D"]
+autoplay = "walk"
+libraries = {
+"": SubResource("AnimationLibrary_8wcpc")
+}
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_jlewt")
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -128.0
+offset_top = 256.0
+offset_right = 128.0
+offset_bottom = 384.0
+grow_horizontal = 2
+label_settings = SubResource("LabelSettings_x4cpl")
+horizontal_alignment = 1
+vertical_alignment = 1
